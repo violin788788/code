@@ -70,7 +70,8 @@ print("Total frames:", total_frames)
 
 # Frame range & skipping settings
 start_frame = 0
-end_frame = min(500, total_frames - 1)  # Prevents exceeding total frames
+#end_frame = min(500, total_frames - 1)  # Prevents exceeding total frames
+end_frame = min(300, total_frames - 1)  # Prevents exceeding total frames
 every_how_many_frames = 10
 
 frames_to_convert = ((end_frame - start_frame) // every_how_many_frames) + 1
@@ -127,7 +128,7 @@ for frame_number in range(total_frames):
 
     time_difference = (datetime.now() - start_time).total_seconds()
     frames_left = int((end_frame-frame_number)/every_how_many_frames)
-    est_time_left = "estimted time left = "+str(int(frames_left*7/60))
+    est_time_left = "estimted time left = "+str(int(frames_left*7/60))+" mins"
 
     print(f"Range [{start_frame}-{end_frame}] | Frame {frame_number} | {time_difference:.2f}s to generate",est_time_left)
 

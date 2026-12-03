@@ -16,9 +16,9 @@ from pathlib import Path
 import shutil
 
 
-directory = "rac26"
-how_many_iterations = 3
-start_frame = 0
+directory = "nym_edit"
+how_many_iterations = 1
+start_frame = 300
 
 
 print("click any button to confirm data below is correct and continue")
@@ -36,7 +36,7 @@ for a in range(0,how_many_iterations):
     for b,val in enumerate(directory_files):
         old_file = os.path.join(directory,val)
         frame_number = frame_number+1
-        frame_number_string = str(frame_number)
+        frame_number_string = str(frame_number+start_frame)
         print("new frame",frame_number_string)
         how_many = len(frame_number_string)
         if how_many<6:

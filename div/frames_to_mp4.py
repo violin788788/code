@@ -40,7 +40,10 @@ fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 video = cv2.VideoWriter(output_video, fourcc, fps, (width, height))
 for frame in frames:
     image = cv2.imread(os.path.join(frames_dir, frame))
-    image = cv2.resize(image, (width, height))
+    try:
+        image = cv2.resize(image, (width, height))
+    except:
+        continue
     video.write(image)
     print(frame)
 video.release()
