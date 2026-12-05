@@ -111,39 +111,6 @@ for frame_number in range(total_frames):
 cap.release()
 out.release()
 
-"""
-# 5. Main Processing Loop
-frames_written = 0
-for frame_number in range(total_frames):
-    if frame_number > end_frame:
-        break
-    if frame_number < start_frame or (frame_number - start_frame) % every_how_many_frames != 0:
-        cap.grab()  # Advances video pointer without full decoding
-        continue
-    print(f"Range [{start_frame}-{end_frame}] | Frame {frame_number} | to generate") 
-    start_time = datetime.now()
-    ret, target = cap.read()
-    if not ret:
-        print("Could not read frame", frame_number)
-        break
-    target_faces = app.get(target)
-    if target_faces:
-        result = swapper.get(target, target_faces[0], source_faces[0], paste_back=True)
-    else:
-        result = target
-    if result.shape[1] != width or result.shape[0] != height:
-        result = cv2.resize(result, (width, height))
-    out.write(result)
-    frames_written += 1
-    time_difference = (datetime.now() - start_time).total_seconds()
-    frames_left = int((end_frame - frame_number) / every_how_many_frames)
-    est_time_left = "estimated time left = " + str(int(frames_left * 7 / 60)) + " mins"
-    print(f"Range [{start_frame}-{end_frame}] | Frame {frame_number} | {time_difference:.2f}s to generate", est_time_left)
-# 6. Cleanup & Summary
-cap.release()
-out.release()
-"""
-
 print("")
 print("Saved:", out_file)
 print("Frames written:", frames_written)
