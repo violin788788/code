@@ -16,9 +16,9 @@ from pathlib import Path
 import shutil
 
 
-directory = "nym_edit"
-how_many_iterations = 1
-start_frame = 300
+directory = "rac_edit"
+how_many_iterations = 10
+start_frame = 500
 
 
 print("click any button to confirm data below is correct and continue")

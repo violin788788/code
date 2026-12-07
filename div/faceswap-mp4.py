@@ -59,8 +59,8 @@ print("Total frames:", total_frames)
 
 start_frame = 0
 #end_frame = min(500, total_frames - 1)  # Prevents exceeding total frames
-end_frame = min(500, total_frames - 1)  # Prevents exceeding total frames
-every_how_many_frames = 10
+end_frame = min(90, total_frames - 1)  # Prevents exceeding total frames
+every_how_many_frames = 5
 
 
 frames_to_convert = ((end_frame - start_frame) // every_how_many_frames) + 1
