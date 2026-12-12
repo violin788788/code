@@ -16,11 +16,16 @@ files = os.listdir(cwd)
 from moviepy.editor import VideoFileClip
 
 # 1. Load the target MP4 file
-file = "des.mp4"
+
+
+file = "mor.mp4"
+
+
+
 clip = VideoFileClip(file)
 # 2. Rotate the video clockwise by degrees (e.g., 90, 180, 270)
 # Use negative numbers for counter-clockwise rotation (e.g., -90)
-rotated_clip = clip.rotate(90)
+rotated_clip = clip.rotate(-90)
 # 3. Export the newly rotated video (audio is automatically preserved)
 file_rotated = file.replace(".mp4","_rotated.mp4")
 rotated_clip.write_videofile(file_rotated)

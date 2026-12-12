@@ -16,9 +16,9 @@ from pathlib import Path
 import shutil
 
 
-directory = "rac_edit"
-how_many_iterations = 10
-start_frame = 500
+directory = "bran100"
+how_many_iterations = 5
+start_frame = 0
 
 
 print("click any button to confirm data below is correct and continue")
