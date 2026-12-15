@@ -1,4 +1,3 @@
 @echo off
-cd /d "%~dp0"
-python "rotate.py"
+python "%~dp0rotate.py"
 pause

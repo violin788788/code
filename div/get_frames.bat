@@ -1,4 +1,3 @@
 @echo off
-cd /d "%~dp0"
-python "get_frames.py"
+python "%~dp0get_frames.py"
 pause

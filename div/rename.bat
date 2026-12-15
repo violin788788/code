@@ -1,4 +1,3 @@
 @echo off
-cd /d "%~dp0"
-python "rename.py"
+python "%~dp0rename.py"
 pause

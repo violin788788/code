@@ -1,4 +1,3 @@
 @echo off
-cd /d "%~dp0"
-python "faceswap-mp4.py"
+python "%~dp0faceswap-mp4.py"
 pause

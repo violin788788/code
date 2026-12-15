@@ -1,4 +1,3 @@
 @echo off
-cd /d "%~dp0"
-python "record.py"
+python "%~dp0record.py"
 pause
