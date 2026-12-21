@@ -1,28 +1,55 @@
-import sys
-sys.path.insert(0, r"A:\Users\-\code")
-from utils import *
-def show(value):
-    #show(epub_file)
-    for name, val in globals().items():
-        if val is value:
-            print(f"{name} = {value}")
-            return
-    print(value)
-#new_file = os.path.join(a,b,c)
-drive = os.path.splitdrive(os.getcwd())[0]
-cwd = os.getcwd()
-files = os.listdir(cwd)
+from pathlib import Path
+from typing import Optional
+import tkinter as tk
+from tkinter import filedialog
+from bs4 import BeautifulSoup
+import ebooklib
+from ebooklib import epub
 
 
+def select_epub_file() -> Optional[str]:
+    root = tk.Tk()
+    root.withdraw()  # Hide the empty root window
+    root.attributes("-topmost", True)  # Bring the dialog to the front
 
-def epub_to_txt(epub_file):
-    #epub_to_txt("french_revolution.epub")
-    import epub2txt
-    txt_file = epub_file.replace(".epub",".txt")
-    text_content = epub2txt.epub2txt(epub_file)
-    with open(txt_file, "w", encoding="utf-8") as f:
-        f.write(text_content)
-    print(f"Successfully generated {txt_file} from {epub_file}!")
-    return txt_file
+    file_path = filedialog.askopenfilename(
+        title="Select an EPUB file to convert",
+        filetypes=[("EPUB files", "*.epub"), ("All files", "*.*")],
+    )
 
-epub_to_txt("direkte.epub")
+    root.destroy()
+    return file_path or None
+
+
+def epub_to_txt(epub_path: str, txt_path: Optional[str] = None) -> Path:
+    source = Path(epub_path)
+    target = Path(txt_path) if txt_path else source.with_suffix(".txt")
+
+    book = epub.read_epub(str(source))
+    chapters = []
+
+    for item in book.get_items_of_type(ebooklib.ITEM_DOCUMENT):
+        soup = BeautifulSoup(item.get_body_content(), "html.parser")
+
+        for tag in soup(["script", "style"]):
+            tag.decompose()
+
+        text = soup.get_text(separator="\n")
+        lines = [line.strip() for line in text.splitlines()]
+        cleaned = "\n".join(line for line in lines if line)
+
+        if cleaned:
+            chapters.append(cleaned)
+
+    output = "\n\n---\n\n".join(chapters)
+    target.write_text(output, encoding="utf-8")
+    return target
+
+
+if __name__ == "__main__":
+    selected_epub = select_epub_file()
+    if not selected_epub:
+        print("No file selected. Exiting.")
+    else:
+        saved_file = epub_to_txt(selected_epub)
+        print(f"Saved text file to: {saved_file}")
