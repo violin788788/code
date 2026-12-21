@@ -1,32 +1,44 @@
-def show(value):
-    #show(epub_file)
-    for name, val in globals().items():
-        if val is value:
-            print(f"{name} = {value}")
-            return
-    print(value)
-import sys,os
-#new_file = os.path.join(a,b,c)
-cwd = os.getcwd()
-files = os.listdir(cwd)
-
 from pypdf import PdfReader
 
-def pdf_to_txt(pdf_path, txt_path):
-    # Load the PDF file
-    reader = PdfReader(pdf_path)
-    
-    # Open the text file in write mode with UTF-8 encoding
-    with open(txt_path, 'w', encoding='utf-8') as txt_file:
-        # Loop through every page in the PDF
-        for i, page in enumerate(reader.pages):
-            print(i,len(reader.pages))
-            text = page.extract_text()
-            if text:
-                txt_file.write(f"--- Page {i+1} ---\n")
-                txt_file.write(text)
-                txt_file.write("\n\n")
+reader = PdfReader("rev.pdf")
+full_text = ""
 
-# Run the conversion
-file_without_pdf_or_txt = "direkte"
-pdf_to_txt(file_without_pdf_or_txt+".pdf",file_without_pdf_or_txt+".txt")
+count = 0
+for page in reader.pages:
+    count = count+1
+    print(count)
+    full_text += page.extract_text() + "\n"
+
+print(full_text)
+
+# --- Turn full_text into an EPUB ---
+from ebooklib import epub
+
+book = epub.EpubBook()
+book.set_identifier("rev-pdf-epub")
+book.set_title("rev")
+book.set_language("en")
+book.add_author("Converted from PDF")
+
+safe_html = (
+    full_text.replace("&", "&amp;")
+    .replace("<", "&lt;")
+    .replace(">", "&gt;")
+    .replace("\n", "<br/>")
+)
+
+chapter = epub.EpubHtml(
+    title="Full Text",
+    file_name="full_text.xhtml",
+    lang="en",
+)
+chapter.content = f"<h1>rev</h1><p>{safe_html}</p>"
+
+book.add_item(chapter)
+book.toc = (chapter,)
+book.add_item(epub.EpubNcx())
+book.add_item(epub.EpubNav())
+book.spine = ["nav", chapter]
+
+epub.write_epub("rev.epub", book)
+print("Saved rev.epub")
