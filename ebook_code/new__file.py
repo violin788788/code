@@ -1,6 +1,6 @@
 import sys
-sys.path.insert(0, r"A:\\Users\\-\\code")
-from utils import *
+#sys.path.insert(0, r"A:\\Users\\-\\code")
+#from utils import *
 from pathlib import Path
 
 import sys,os,math,subprocess
