@@ -50,10 +50,10 @@ remove_directories.append(os.path.join(drive,"\\Users\\--\\AppData\\Roaming\\Moz
 
 
 for a,val in enumerate(remove_directories):
-    print("removing",val)
     try:
         shutil.rmtree(val)
+        print("removed",val)
     except:
-        print("could not find", val)
+        print("--- does not exist", val)
 
 
