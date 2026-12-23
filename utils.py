@@ -11,6 +11,15 @@ def show(value):
             return
     print(value)
 """
+
+def get_drive():
+    #drive = get_drive()
+    import os
+    drive = os.path.splitdrive(os.getcwd())[0]
+    print(drive)
+    return drive
+
+
 def read_txt(file_path):
     #read_txt("song.txt")
     #text = read_txt("file.txt")

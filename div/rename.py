@@ -16,9 +16,9 @@ from pathlib import Path
 import shutil
 
 
-directory = "bran100"
+directory = "max_new_new"
 how_many_iterations = 5
-start_frame = 0
+start_frame = 5000
 
 
 print("click any button to confirm data below is correct and continue")
