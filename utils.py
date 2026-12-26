@@ -12,6 +12,40 @@ def show(value):
     print(value)
 """
 
+
+
+
+
+def select_folder():
+     #folder = select_folder()
+    import tkinter as tk
+    from tkinter import filedialog
+    #folder = select_folder()
+    root = tk.Tk()
+    root.withdraw()  # hide the empty Tk window
+
+    folder_path = filedialog.askdirectory(
+        title="Select a folder"
+    )
+
+    return folder_path
+
+
+def select_file():
+    #file = select_file()
+    import tkinter as tk
+    from tkinter import filedialog    
+    root = tk.Tk()
+    root.withdraw()  # hide the main window
+
+    file_path = filedialog.askopenfilename(
+        title="Select a file",
+        filetypes=[("All files", "*.*")]  # you can filter types here
+    )
+
+    return file_path
+
+
 def get_drive():
     #drive = get_drive()
     import os

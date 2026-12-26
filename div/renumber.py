@@ -1,6 +1,7 @@
 import sys
-sys.path.insert(0, r"A:\Users\-\code")
+sys.path.insert(0, r"A:\Users\--\code")
 from utils import *
+
 def show(value):
     #show(epub_file)
     for name, val in globals().items():
@@ -15,10 +16,13 @@ files = os.listdir(cwd)
 from pathlib import Path
 import shutil
 
+#directory = "max_new_new"
+#how_many_iterations = 5
+#start_frame = 5000
 
-directory = "max_new_new"
-how_many_iterations = 5
-start_frame = 5000
+directory = select_folder()
+how_many_iterations = int(input("how_many_iterations "))
+start_frame = int(input("what is start frame? "))
 
 
 print("click any button to confirm data below is correct and continue")
@@ -43,14 +47,4 @@ for a in range(0,how_many_iterations):
             for b in range(0,6-how_many):
                 frame_number_string = "0"+frame_number_string
         new_file = os.path.join(directory,"new","frame_"+frame_number_string+".png")
-        try:
-            shutil.copy(old_file, new_file)
-        except:
-            print("error",new_file)
-            continue
-        #os.remove(old_file)
-    #os.remove(old_file)
-    
-    
-# Rename the file
-#old_file.rename("new_name.txt")
+        shutil.copy(old_file, new_file)

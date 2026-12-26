@@ -26,7 +26,9 @@ import cv2
 import os
 #frames_dir = "hope"
 output_video = frames_dir+"_generated.mp4"
-fps = 30
+
+fps = 10
+
 #frames = sorted([f for f in os.listdir(frames_dir) if f.endswith(".jpg")])
 
 

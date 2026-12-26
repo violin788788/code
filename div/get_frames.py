@@ -25,7 +25,7 @@ if not mp4:
 output_dir = os.path.splitext(mp4)[0]
 os.makedirs(output_dir, exist_ok=True)
 cap = cv2.VideoCapture(mp4)
-frame_number = 0
+frame_number = 1
 while True:
     success, frame = cap.read()
     if not success:
