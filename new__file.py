@@ -1,3 +1,4 @@
+import os,sys,shutil
 current_directory = os.getcwd()
 one_directory_up = os.path.dirname(current_directory)
 sys.path.insert(0, one_directory_up)
@@ -7,7 +8,7 @@ from utils import *
 from pathlib import Path
 
 import sys,os,math,subprocess
-import sys,pyperclip,time
+import sys,pyperclip,time,shutil
 name=input("Enter the name of the new script (without .py): ").strip()
 if not name:
     print("No name entered.")
@@ -20,10 +21,10 @@ if name.lower().endswith(".bat"):
 
 
 
-python_file_code='''
+python_file_code="""
 
 import sys,os
-folder_utils_location = "A:\\Users\\--\\code"
+folder_utils_location = os.path.join("A:","Users","--","code")
 sys.path.insert(0, folder_utils_location)
 from utils import *
 
@@ -39,7 +40,7 @@ drive = os.path.splitdrive(os.getcwd())[0]
 cwd = os.getcwd()
 files = os.listdir(cwd)
 
-'''
+"""
 
 bat_file_code=f'''@echo off
 cd /d "%~dp0"
@@ -49,8 +50,8 @@ pause
 
 directories_to_update_new_file_in = []
 directories_to_update_new_file_in.append("div")
-directories_to_update_new_file_in.append("ebook_code ")
-current_file = get_current_file()
+directories_to_update_new_file_in.append("ebook_code")
+current_file = "new__file.py"
 for a,val in enumerate(directories_to_update_new_file_in):
     new_file_location = os.path.join(val,current_file)
     shutil.copy2(current_file, new_file_location)
