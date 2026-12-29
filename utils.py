@@ -12,7 +12,10 @@ def show(value):
     print(value)
 """
 
-
+def get_current_file():
+    #current_file = get_current_file()
+    current_file = os.path.basename(__file__)
+    return current_file    
 
 
 

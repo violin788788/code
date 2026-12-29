@@ -27,7 +27,7 @@ import os
 #frames_dir = "hope"
 output_video = frames_dir+"_generated.mp4"
 
-fps = 10
+fps = 30
 
 #frames = sorted([f for f in os.listdir(frames_dir) if f.endswith(".jpg")])
 

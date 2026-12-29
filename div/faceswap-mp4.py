@@ -1,3 +1,8 @@
+import sys
+sys.path.insert(0, r"A:\\Users\\--\\code")
+from utils import *
+
+
 import os
 # Set thread limits BEFORE importing cv2, insightface, or onnxruntime
 os.environ["OMP_NUM_THREADS"] = "1"
