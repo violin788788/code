@@ -3,6 +3,8 @@ from pathlib import Path
 import sys,os,math,subprocess
 import sys,pyperclip,time,pyautogui
 import pygetwindow as gw
+from pathlib import Path
+
 
 """
 def show(value):
@@ -43,7 +45,7 @@ def select_folder():
 
     return folder_path
 
-
+    """
 def select_file():
     #file = select_file()
     import tkinter as tk
@@ -57,6 +59,7 @@ def select_file():
     )
 
     return file_path
+    """
 
 
 def get_drive():
@@ -158,7 +161,6 @@ def nav_to_window(window_iden):
       print(f"Navigated to: {play_books_window.title}")
   else:
       print("No window with "+window_iden+" found.")
-
 
 
 def select_file():
