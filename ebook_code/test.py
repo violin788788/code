@@ -1,16 +1,15 @@
-import sys
-sys.path.insert(0, r"A:\\Users\\--\\code")
+import sys,os
+#folder_utils_location = os.path.join("A:","Users","--","code")
+current_directory = os.getcwd()
+folder_utils_location = os.path.dirname(current_directory)
+sys.path.insert(0, folder_utils_location)
 from utils import *
-from pathlib import Path
+
+current_directory = os.getcwd()
+parent = os.path.dirname(current_directory)
 
 
+print("current_directory",current_directory)
+print("parent",parent)
 
-import os
-import platform
-
-
-system_name = platform.system()
-
-
-
-print(system_name)
+file = select_file()

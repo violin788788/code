@@ -1,7 +1,6 @@
-
 import sys,os
-#folder_utils_location = os.path.join("A:","Users","--","code")
-folder_utils_location = r"A:\Users\--\code"
+current_directory = os.getcwd()
+folder_utils_location = os.path.dirname(current_directory)
 sys.path.insert(0, folder_utils_location)
 from utils import *
 
