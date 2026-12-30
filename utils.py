@@ -1,4 +1,5 @@
 #from utils import *
+from pathlib import Path
 import sys,os,math,subprocess
 import sys,pyperclip,time,pyautogui
 import pygetwindow as gw
@@ -11,6 +12,13 @@ def show(value):
             return
     print(value)
 """
+
+def identify_os():
+    #current_operating_system = identify_os()
+    system_name = platform.system()
+    return system_name
+
+
 
 def get_current_file():
     #current_file = get_current_file()
@@ -148,3 +156,23 @@ def nav_to_window(window_iden):
       print(f"Navigated to: {play_books_window.title}")
   else:
       print("No window with "+window_iden+" found.")
+
+
+
+def select_file():
+    #file = select_file()
+    from tkinter import Tk, filedialog
+    from pathlib import Path    
+    root = Tk()
+    root.withdraw()      # Hide the main window
+    root.update()        # Required in some environments
+
+    file_path = filedialog.askopenfilename()
+
+    root.destroy()
+
+    if file_path:
+        return Path(file_path)
+    return None
+
+print(select_file())
