@@ -52,22 +52,6 @@ def select_folder():
 
     return folder_path
 
-    """
-def select_file():
-    #file = select_file()
-    import tkinter as tk
-    from tkinter import filedialog    
-    root = tk.Tk()
-    root.withdraw()  # hide the main window
-
-    file_path = filedialog.askopenfilename(
-        title="Select a file",
-        filetypes=[("All files", "*.*")]  # you can filter types here
-    )
-
-    return file_path
-    """
-
 
 def get_drive():
     #drive = get_drive()
@@ -174,21 +158,21 @@ def nav_to_window(window_iden):
       print("No window with "+window_iden+" found.")
 
 
-def select_file():
-    #file = select_file()
+def select_file(message):
+    #file = select_file("select pdf file")
     current_operating_system = identify_os()
     if "Linux" in current_operating_system:
-        file_path = input("enter file = ")
+        file_path = input(message)
     if "Windows" in current_operating_system:
         from tkinter import Tk, filedialog
         from pathlib import Path    
         root = Tk()
         root.withdraw()      # Hide the main window
         root.update()        # Required in some environments
-        file_path = filedialog.askopenfilename()
+        file_path = filedialog.askopenfilename(title=message)
         root.destroy()
         #if file_path:
         #    return Path(file_path)
         #return None
-    print("file_path=",file_path)
+    print(message,"=",file_path)
     return file_path

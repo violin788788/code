@@ -15,8 +15,7 @@ import cv2
 import os
 
 
-mp4 = select_file()
-
+mp4 = select_file("mp4")
 
 output_dir = os.path.splitext(mp4)[0]
 os.makedirs(output_dir, exist_ok=True)

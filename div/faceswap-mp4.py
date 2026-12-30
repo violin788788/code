@@ -18,8 +18,12 @@ from insightface.app import FaceAnalysis
 # 1. File Selection Dialogs
 root = tk.Tk()
 root.withdraw()
-mp4_file = select_file()
-replacement = select_file()
+
+
+mp4_file = select_file("mp4_file")
+replacement = select_file("replacement")
+
+
 if not mp4_file:
     raise Exception("No MP4 selected.")
 if not replacement:

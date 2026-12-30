@@ -29,7 +29,7 @@ def pdf_to_txt(pdf_path):
 
 
 #file = select_pdf_file()
-file = select_file()
-output = pdf_to_txt(file)
+pdf_file = select_file("pdf_file")
+output_file = pdf_to_txt(txt_file)
 #output = pdf_to_txt("pdf-erzberger.pdf")
-print("Saved as:", output)
+print("Saved as:", output_file)

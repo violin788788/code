@@ -7,9 +7,9 @@ from utils import *
 
 from ebooklib import epub
 
-txt_file = select_file()
+txt_file = select_file("txt_file")
 epub_file = txt_file.replace(".txt", ".epub")
-cover_image = select_file()
+cover_image = select_file("cover_image")
 
 text = open(txt_file, encoding="utf-8", errors="replace").read()
 chunks = [text[i:i + 9000] for i in range(0, len(text), 9000)]
