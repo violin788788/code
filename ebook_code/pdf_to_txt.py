@@ -5,9 +5,6 @@ folder_utils_location = r"A:\Users\--\code"
 sys.path.insert(0, folder_utils_location)
 from utils import *
 
-
-file = select_file()
-
 import fitz
 import os
 import re
@@ -19,6 +16,7 @@ def pdf_to_txt(pdf_path):
     doc = fitz.open(pdf_path)
     text = ""
     for page in doc:
+        print(page)
         raw = page.get_text("text")
         text += raw + "\n"
     # Fix spaced-out characters: "t h i s" → "this"
@@ -31,8 +29,8 @@ def pdf_to_txt(pdf_path):
     return txt_path
 
 
-file = select_pdf_file()
-
+#file = select_pdf_file()
+file = select_file()
 output = pdf_to_txt(file)
 #output = pdf_to_txt("pdf-erzberger.pdf")
 print("Saved as:", output)

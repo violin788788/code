@@ -3,6 +3,7 @@ from pathlib import Path
 import sys,os,math,subprocess
 import sys,pyperclip,time,pyautogui
 import pygetwindow as gw
+
 """
 def show(value):
     #show(epub_file)
@@ -14,6 +15,7 @@ def show(value):
 """
 
 def identify_os():
+    import platform
     #current_operating_system = identify_os()
     system_name = platform.system()
     return system_name
@@ -161,18 +163,19 @@ def nav_to_window(window_iden):
 
 def select_file():
     #file = select_file()
-    from tkinter import Tk, filedialog
-    from pathlib import Path    
-    root = Tk()
-    root.withdraw()      # Hide the main window
-    root.update()        # Required in some environments
-
-    file_path = filedialog.askopenfilename()
-
-    root.destroy()
-
-    if file_path:
-        return Path(file_path)
-    return None
-
-print(select_file())
+    current_operating_system = identify_os()
+    if "Linux" in current_operating_system:
+        file_path = input("enter file = ")
+    if "Windows" in current_operating_system:
+        from tkinter import Tk, filedialog
+        from pathlib import Path    
+        root = Tk()
+        root.withdraw()      # Hide the main window
+        root.update()        # Required in some environments
+        file_path = filedialog.askopenfilename()
+        root.destroy()
+        #if file_path:
+        #    return Path(file_path)
+        #return None
+    print("file_path=",file_path)
+    return file_path

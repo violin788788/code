@@ -1,17 +1,6 @@
-from tkinter import Tk, filedialog
-from pathlib import Path
+import sys,os
+folder_utils_location = os.path.join("A:","Users","--","code")
+sys.path.insert(0, folder_utils_location)
+from utils import *
 
-def select_file():
-    root = Tk()
-    root.withdraw()      # Hide the main window
-    root.update()        # Required in some environments
-
-    file_path = filedialog.askopenfilename()
-
-    root.destroy()
-
-    if file_path:
-        return Path(file_path)
-    return None
-
-print(select_file())
+file = select_file()
