@@ -1,9 +1,20 @@
+
 #from utils import *
 from pathlib import Path
 import sys,os,math,subprocess
-import sys,pyperclip,time,pyautogui
-import pygetwindow as gw
+import sys,pyperclip,time
 from pathlib import Path
+
+def identify_os():
+    #operating_system = identify_os()
+    import platform
+    #current_operating_system = identify_os()
+    system_name = platform.system()
+    return system_name
+
+operating_system = identify_os()
+if "Windows" in operating_system:
+    import pyautogui
 
 
 """
@@ -16,11 +27,7 @@ def show(value):
     print(value)
 """
 
-def identify_os():
-    import platform
-    #current_operating_system = identify_os()
-    system_name = platform.system()
-    return system_name
+
 
 
 
@@ -81,6 +88,7 @@ def read_txt(file_path):
 
 def open_browser_to_url(browser, bits,wait_time,url):
     #open_browser_to_url("firefox", 64,2,"www.pythonanywhere.com")
+    import pyautogui
     drive = "A:"
     if bits == 32:
         program_files = "Program Files (x86)"
@@ -110,6 +118,7 @@ def open_browser_to_url(browser, bits,wait_time,url):
 
 def click_buttons(array):
     #click_buttons(["esc","tab","enter"])
+    import pyautogui
     for a in range(0,len(array)):
        pyautogui.press(array[a])  
 
@@ -141,6 +150,7 @@ def navigate_to_window(window_contains):
 
 
 def paste_text(text):
+    import pyautogui
     #paste_text("meow")
     pyperclip.copy(text)
     pyautogui.hotkey("ctrl", "v")  
@@ -148,6 +158,7 @@ def paste_text(text):
 
 
 def nav_to_window(window_iden):
+  import pygetwindow as gw
   #nav_to_window("cmd")
   # Find all windows that contain "Play Books" in their title
   windows = gw.getWindowsWithTitle(window_iden)
