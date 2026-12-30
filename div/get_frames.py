@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, r"A:\Users\-\code")
+sys.path.insert(0, r"A:\Users\--\code")
 from utils import *
 def show(value):
     #show(epub_file)
@@ -13,15 +13,11 @@ cwd = os.getcwd()
 files = os.listdir(cwd)
 import cv2
 import os
-import tkinter as tk
-from tkinter import filedialog
-root = tk.Tk()
-root.withdraw()
-mp4 = filedialog.askopenfilename(title="Select MP4 video",filetypes=[("MP4 files","*.mp4"),("All files","*.*")])
-root.destroy()
-if not mp4:
-    print("No video selected.")
-    sys.exit()
+
+
+mp4 = select_file()
+
+
 output_dir = os.path.splitext(mp4)[0]
 os.makedirs(output_dir, exist_ok=True)
 cap = cv2.VideoCapture(mp4)
