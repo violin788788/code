@@ -1,3 +1,5 @@
+
+
 import sys,os
 current_directory = os.getcwd()
 folder_utils_location = os.path.dirname(current_directory)
@@ -8,22 +10,21 @@ import fitz
 import os
 import re
 
-
 def pdf_to_txt(pdf_path):
     base, _ = os.path.splitext(pdf_path)
     txt_path = base + ".txt"
+
     doc = fitz.open(pdf_path)
     text = ""
+
     for page in doc:
+        blocks = page.get_text("blocks")
         print(page)
-        raw = page.get_text("text")
-        text += raw + "\n"
-    # Fix spaced-out characters: "t h i s" → "this"
-    cleaned = re.sub(r"(?<=\w)\s(?=\w)", "", text)
-    # Collapse excessive whitespace between words
-    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+        for b in blocks:
+            text += b[4] + "\n"
+
     with open(txt_path, "w", encoding="utf-8") as f:
-        f.write(cleaned)
+        f.write(text)
 
     return txt_path
 
